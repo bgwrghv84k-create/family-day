@@ -490,7 +490,7 @@
         아무것도 입력하지 않아도 이 기기의 브라우저(localStorage)에 날짜별로 저장돼요.
         Supabase 프로젝트의 <b>URL</b>과 <b>anon key</b>를 넣으면, 같은 <b>방 코드</b>를 입력한 엄마·현우 기기끼리 실시간으로 대화가 오가요.
       </p>
-      <form id="syncForm" autocomplete="off">
+      <form id="syncForm" autocomplete="off" novalidate>
         <div class="field">
           <label for="sbUrl">Supabase URL</label>
           <input id="sbUrl" type="url" inputmode="url" placeholder="https://xxxx.supabase.co" autocapitalize="off" spellcheck="false">
@@ -1314,7 +1314,8 @@ alter publication supabase_realtime add table public.chat_messages;
       /* 스크롤 위치 기억 */
       chatEl = $('#chat');
       chatEl.addEventListener('scroll', function () { stickBottom = isNearBottom(); }, { passive: true });
-      chatEl.addEventListener('pointerdown', clearUnread);
+      document.addEventListener('pointerdown', clearUnread, { passive: true });
+      $('#msgInput').addEventListener('focus', clearUnread);
 
       /* 알림 */
       $('#notifyBtn').addEventListener('click', toggleNotify);
